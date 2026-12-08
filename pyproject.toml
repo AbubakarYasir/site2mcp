@@ -1,0 +1,43 @@
+[build-system]
+requires = ["hatchling>=1.21"]
+build-backend = "hatchling.build"
+
+[project]
+name = "site2mcp"
+version = "0.1.0"
+description = "Crawl a website politely and serve it to AI assistants as an MCP server, with Arabic/Urdu-aware search."
+readme = "README.md"
+license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "Abu Bakar bin Yasir Gondal" }]
+requires-python = ">=3.10"
+keywords = ["mcp", "model-context-protocol", "crawler", "web-crawler", "search", "arabic", "urdu", "sitemap"]
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Operating System :: OS Independent",
+  "Topic :: Internet :: WWW/HTTP :: Indexing/Search",
+  "Natural Language :: Arabic",
+  "Natural Language :: Urdu",
+]
+dependencies = [
+  "httpx>=0.27",
+  "beautifulsoup4>=4.12",
+  "mcp>=1.20,<2",
+]
+
+[project.optional-dependencies]
+images = ["pillow>=10"]
+dev = ["pytest>=8", "pillow>=10"]
+
+[project.scripts]
+site2mcp = "site2mcp.cli:main"
+
+[project.urls]
+Homepage = "https://github.com/AbubakarYasir/site2mcp"
+Issues = "https://github.com/AbubakarYasir/site2mcp/issues"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/site2mcp"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
